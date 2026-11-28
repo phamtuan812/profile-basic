@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phạm Vũ Tuấn Anh</title>
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Phạm Vũ Tuấn Anh">
+    <link rel="icon" type="image/png" href="./assets/images/favicon.png?v=1">
+    <link rel="shortcut icon" type="image/png" href="./assets/images/favicon.png?v=1">
+    <link rel="apple-touch-icon" href="./assets/images/favicon.png?v=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./styles/tippy_scale.css">
+    <link rel="stylesheet" href="./styles/custom-profile.css?v=16">
+</head>
+<body data-copy-protection>
+    <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto" src="./assets/video/bg.mp4?v=3"></video>
+    <div class="vignette-layer" aria-hidden="true"></div>
+    <audio id="audio" preload="metadata" src="./assets/audio/335368cbd866b945f8cad6d107457247.mp3"></audio>
+
+    <!-- Minimal Enter Gate -->
+    <div class="enter-gate" id="enterGate" onclick="hideOverlay()">
+        <span class="enter-gate-text">click to enter...</span>
+    </div>
+
+    <!-- Minimal White Dot Cursor -->
+    <div id="custom-cursor-dot" aria-hidden="true"></div>
+
+    <!-- Top-Left Hover-Expand Volume Pill -->
+    <div class="volume-pill">
+        <button type="button" class="volume-btn" id="volumeIcon" aria-label="Toggle Mute">
+            <i class="fa-solid fa-volume-high" id="volumeGlyph"></i>
+        </button>
+        <div class="volume-range-wrap">
+            <input type="range" id="volumeRange" class="volume-range" min="0" max="100" value="100" aria-label="Volume">
+        </div>
+    </div>
+
+    <!-- Centered guns.lol-style Profile Stack -->
+    <main class="stage">
+        <div class="profile-stack" id="profileStack">
+
+            <section class="glass-card profile-card" data-audio-reactive>
+                <div class="avatar-wrap">
+                    <img src="./assets/images/avatar.jpg?v=1" alt="Phạm Vũ Tuấn Anh" class="avatar-img">
+                </div>
+
+                <h1 class="profile-name" id="userName">Phạm Vũ Tuấn Anh</h1>
+
+                <p class="profile-bio" id="bio_description">Thích mày mò về công nghệ &amp; chia sẻ những kiến thức hay</p>
+
+                <!-- Glowing Monochrome Social Icons -->
+                <nav class="social-row" aria-label="Social links">
+                    <a href="https://example.com/facebook" target="_blank" rel="noopener noreferrer" class="social-link" data-tippy-content="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://open.spotify.com/playlist/1D8MBQX3iJhAjw6ak1osvz" target="_blank" rel="noopener noreferrer" class="social-link" data-tippy-content="Spotify">
+                        <i class="fa-brands fa-spotify"></i>
+                    </a>
+                    <a href="https://github.com/phamtuan812" target="_blank" rel="noopener noreferrer" class="social-link" data-tippy-content="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" class="social-link" data-tippy-content="Discord">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                </nav>
+
+                <!-- Bottom-Left Stats + Location -->
+                <div class="card-footer-stats">
+                    <span class="stat-item" data-tippy-content="Profile Views">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0 8a5 5 0 0 1-5-5a5 5 0 0 1 5-5a5 5 0 0 1 5 5a5 5 0 0 1-5 5m0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5"></path></svg>
+                        <span data-view-count>0</span>
+                    </span>
+                    <span class="stat-sep" aria-hidden="true"></span>
+                    <span class="stat-item is-like" role="button" tabindex="0" data-like-button data-tippy-content="Like">
+                        <svg class="likeIcon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32"><path d="M23 3a8 8 0 0 0-7 4.13A8 8 0 0 0 9 3a8 8 0 0 0-8 8c0 11 12.857 18 15 18s15-7 15-18a8 8 0 0 0-8-8"></path></svg>
+                        <span id="likeCount" data-like-count>0</span>
+                    </span>
+                    <span class="stat-sep" aria-hidden="true"></span>
+                    <span class="stat-item is-location" data-tippy-content="Location">
+                        <svg class="location-pin" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.574 21.819a1 1 0 0 1-1.149 0C7.757 18.5 4 13.61 4 10.364 4 5.75 7.58 2 12 2s8 3.75 8 8.364c0 3.246-3.757 8.135-7.426 11.455zM9 10a3 3 0 1 1 6 0 3 3 0 0 1-6 0"></path></svg>
+                        <span>Hải Phòng</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- Compact Music Player + Synced Lyrics -->
+            <section class="glass-card audio-card" data-audio-reactive>
+                <div class="audio-top">
+                    <div id="audio_avatar_container">
+                        <img src="./assets/images/ab67616d0000b2732922307c16bb852a0849bea0.jpg" alt="Cover" class="audio_image">
+                    </div>
+                    <div class="audio-center">
+                        <div class="audio-title-row">
+                            <span class="audio-title" id="musicName">Anh Đã Quen Với Cô Đơn</span>
+                            <div class="audio-controls">
+                                <button type="button" class="ctrl-btn" id="backward" aria-label="Previous">
+                                    <i class="fa-solid fa-backward-step"></i>
+                                </button>
+                                <button type="button" class="ctrl-btn is-play" id="playPause" aria-label="Play or pause">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                                <button type="button" class="ctrl-btn" id="forward" aria-label="Next">
+                                    <i class="fa-solid fa-forward-step"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="audio-progress">
+                            <span class="audio-time" id="currentTime">0:00</span>
+                            <input type="range" id="slideTrack" class="slideTrack_native" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+                            <span class="audio-time is-right" id="totalTime">3:55</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audio_lyrics_display" data-audio-lyrics-display>
+                    <div class="lyrics_list" data-lyrics-list></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="./scripts/plasma-effect.js" type="text/javascript"></script>
+    <script src="./scripts/popper.min.js?v=1.0.1"></script>
+    <script src="./scripts/tippy-bundle.umd.min.js?v=1.0.1"></script>
+    <script src="./scripts/typewritter.min.js" type="text/javascript"></script>
+    <script src="./scripts/jquery-3.6.0.min.js" type="text/javascript"></script>
+    <script src="./scripts/tilt.min.js" type="text/javascript"></script>
+    <script src="./scripts/smoke-cursor.js" type="text/javascript"></script>
+
+    <!-- Firebase Counters -->
+    <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js"
+      }
+    }
+    </script>
+    <script type="module">
+        import { initProfileCounters } from './src/features/profileCounters.js?v=3';
+        initProfileCounters();
+    </script>
+
+    <script>
+        // Copy protection
+        ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((ev) => {
+            document.addEventListener(ev, (e) => e.preventDefault());
+        });
+        document.addEventListener('keydown', (e) => {
+            const key = String(e.key || '').toLowerCase();
+            if ((e.ctrlKey || e.metaKey) && ['a', 'c', 's', 'u', 'p'].includes(key)) {
+                e.preventDefault();
+            }
+        });
+
+        // Background video (fallback to plasma only if video errors)
+        const isMobile = window.innerWidth <= 768 || /Mobi|Android|iPhone|iPod|iPad/i.test(navigator.userAgent);
+        const bgVideo = document.getElementById('bgVideo');
+        if (bgVideo) {
+            bgVideo.play().catch(() => {});
+            bgVideo.addEventListener('error', () => {
+                try {
+                    createPlasmaEffect({
+                        color: '#d4d4d8',
+                        renderScale: isMobile ? 0.45 : 0.6,
+                        maxFPS: isMobile ? 30 : 45,
+                        iterations: isMobile ? 38 : 50,
+                        opacity: 0.36,
+                        mouseInteractive: false,
+                    });
+                } catch (err) {}
+            }, { once: true });
+        }
+
+        // Fluid White Smoke Cursor — ONLY emits when moving
+        const cursorEffect = createFluidSmokeCursor({
+            zIndex: 2147483646,
+            curl: 34,
+            buoyancy: 0.16,
+            densityDissipation: 0.942,
+            velocityDissipation: 0.972,
+            splatRadius: 0.00105,
+            splatForce: 3800,
+            idleSmoke: false,
+        });
+
+        // Minimal White Dot Cursor
+        (() => {
+            const dot = document.getElementById('custom-cursor-dot');
+            if (!dot) return;
+            document.addEventListener('mousemove', (e) => {
+                dot.style.opacity = '1';
+                dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+                const interactive = e.target.closest('a, button, input, [role="button"], .enter-gate');
+                dot.classList.toggle('is-hover', !!interactive);
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => {
+                dot.style.opacity = '0';
+            });
+        })();
+
+        // 3D tilt on profile stack
+        $(document).ready(function () {
+            if (!isMobile) {
+                $('#profileStack').tilt({
+                    maxTilt: 15,
+                    speed: 650,
+                    perspective: 750,
+                    easing: 'cubic-bezier(.03,.98,.52,.99)',
+                });
+            }
+        });
+
+        // Tooltips + Typewriter
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof tippy === 'function') {
+                tippy('[data-tippy-content]', {
+                    arrow: false,
+                    animation: 'scale',
+                    delay: [0, 120],
+                });
+            }
+            const bioEl = document.getElementById('bio_description');
+            if (bioEl && typeof Typewriter === 'function') {
+                new Typewriter(bioEl, { loop: true, delay: 55 })
+                    .typeString('Thích mày mò về công nghệ & chia sẻ những kiến thức hay')
+                    .pauseFor(2800)
+                    .deleteAll(30)
+                    .typeString('Đam mê vọc vạch, tìm tòi mọi thứ hay ho mỗi ngày')
+                    .pauseFor(2800)
+                    .deleteAll(30)
+                    .start();
+            }
+        });
+
+        // Word-by-Word Colorful Lyrics Engine
+        window.zyoCurrentAudioLyrics = [];
+        window.zyoCurrentAudioLyricsActiveIndex = null;
+        window.zyoActiveLineWordSpans = [];
+        let zyoLyricsRequestToken = 0;
+
+        function zyoParseLrcText(text) {
+            const normalizedText = String(text || '')
+                .replace(/^\uFEFF/, '')
+                .replace(/\\r\\n/g, '\n')
+                .replace(/\\n/g, '\n')
+                .replace(/\r\n/g, '\n')
+                .replace(/\r/g, '\n')
+                .replace(/\s*(?=\[(?:(?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)\])/g, '\n')
+                .trim();
+
+            const raw = [];
+            normalizedText.split(/\r?\n/).forEach((line) => {
+                const matches = [...line.matchAll(/\[(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]/g)];
+                if (!matches.length) return;
+                const lyric = line.replace(/\[(?:(?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)\]/g, '').trim();
+                matches.forEach((m) => {
+                    const h = Number(m[1] || 0);
+                    const min = Number(m[2] || 0);
+                    const s = Number(m[3] || 0);
+                    const frac = Number(String(m[4] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+                    raw.push({ time: h * 3600 + min * 60 + s + frac, text: lyric });
+                });
+            });
+
+            raw.sort((a, b) => a.time - b.time);
+
+            // Preserve empty timestamp lines as explicit endTime markers for accurate karaoke pacing
+            const entries = [];
+            for (let i = 0; i < raw.length; i++) {
+                if (!raw[i].text) {
+                    if (entries.length > 0 && !entries[entries.length - 1].endTime) {
+                        entries[entries.length - 1].endTime = raw[i].time;
+                    }
+                    continue;
+                }
+                entries.push({ time: raw[i].time, endTime: null, text: raw[i].text });
+            }
+
+            // Parse Enhanced LRC (<mm:ss.xx>word) or standard line LRC
+            function parseInlineWords(text, lineStart, lineEnd) {
+                const tokenRegex = /<(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?>([^<]+)/g;
+                const matches = [...text.matchAll(tokenRegex)];
+                if (matches.length > 0) {
+                    const words = matches.map((m) => {
+                        const h = Number(m[1] || 0);
+                        const min = Number(m[2] || 0);
+                        const s = Number(m[3] || 0);
+                        const frac = Number(String(m[4] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+                        return { start: h * 3600 + min * 60 + s + frac, end: null, text: m[5].trim() };
+                    }).filter((w) => w.text.length > 0);
+                    for (let i = 0; i < words.length; i++) {
+                        words[i].end = words[i + 1] ? words[i + 1].start : Math.max(words[i].start + 0.35, lineEnd);
+                    }
+                    return words;
+                }
+                const plainWords = text.split(/\s+/).filter(Boolean);
+                const totalWeight = plainWords.reduce((acc, w) => acc + Math.max(2, w.length), 0) || 1;
+                const dur = Math.max(0.45, lineEnd - lineStart);
+                let acc = 0;
+                return plainWords.map((w) => {
+                    const weight = Math.max(2, w.length) / totalWeight;
+                    const ws = lineStart + acc * dur;
+                    acc += weight;
+                    const we = lineStart + acc * dur;
+                    return { start: ws, end: we, text: w };
+                });
+            }
+
+            for (let i = 0; i < entries.length; i++) {
+                if (!entries[i].endTime) {
+                    const nextTime = entries[i + 1] ? entries[i + 1].time : entries[i].time + 4.0;
+                    entries[i].endTime = Math.min(nextTime, entries[i].time + 5.5);
+                }
+                entries[i].words = parseInlineWords(entries[i].text, entries[i].time, entries[i].endTime);
+            }
+            return entries;
+        }
+
+        function zyoRenderAudioLyricsDisplay() {
+            const list = document.querySelector('[data-lyrics-list]');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const spacer = document.createElement('p');
+            spacer.className = 'lyrics_line is-hidden-spacer';
+            spacer.dataset.lyricsIndex = '-2';
+            spacer.textContent = '\u00a0';
+            list.appendChild(spacer);
+
+            const intro = document.createElement('p');
+            intro.className = 'lyrics_line is-symbol';
+            intro.dataset.lyricsIndex = '-1';
+            intro.textContent = '\u266a \u266a \u266a';
+            list.appendChild(intro);
+
+            window.zyoCurrentAudioLyrics.forEach((line, idx) => {
+                const item = document.createElement('p');
+                item.className = 'lyrics_line';
+                item.dataset.lyricsIndex = String(idx);
+                const plainText = (line.words || []).map((w) => w.text).join(' ');
+                item.textContent = plainText || line.text.replace(/<[^>]+>/g, '').trim();
+                list.appendChild(item);
+            });
+
+            const outro = document.createElement('p');
+            outro.className = 'lyrics_line is-symbol';
+            outro.dataset.lyricsIndex = String(window.zyoCurrentAudioLyrics.length);
+            outro.textContent = '\u266a \u266a \u266a';
+            list.appendChild(outro);
+        }
+
+        function zyoUpdateWordProgress(currentTime, lineIndex) {
+            const lines = window.zyoCurrentAudioLyrics;
+            const line = lines[lineIndex];
+            const spans = window.zyoActiveLineWordSpans;
+            if (!line || !spans.length || !line.words) return;
+
+            const words = line.words;
+            let currentWordIdx = -1;
+            for (let i = 0; i < words.length; i++) {
+                if (currentTime + 0.05 >= words[i].start) {
+                    currentWordIdx = i;
+                } else {
+                    break;
+                }
+            }
+
+            for (let i = 0; i < spans.length; i++) {
+                const isCurrent = i === currentWordIdx;
+                const isLit = i < currentWordIdx;
+                spans[i].classList.toggle('is-current', isCurrent);
+                spans[i].classList.toggle('is-lit', isLit);
+            }
+        }
+
+        function zyoUpdateAudioLyricsDisplay(currentTime) {
+            const display = document.querySelector('[data-audio-lyrics-display]');
+            const list = display?.querySelector('[data-lyrics-list]');
+            if (!display || !list) return;
+
+            const lines = window.zyoCurrentAudioLyrics;
+            let activeIndex = -1;
+            if (lines.length && lines[0].time <= currentTime + 0.08) {
+                activeIndex = 0;
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].time <= currentTime + 0.08) activeIndex = i;
+                    else break;
+                }
+            }
+
+            const lastEnd = lines[lines.length - 1]?.endTime || lines[lines.length - 1]?.time;
+            const isAfter = Number.isFinite(lastEnd) && currentTime > lastEnd + 0.8;
+            if (isAfter) activeIndex = lines.length;
+
+            const activeLineIndex = activeIndex < 0 ? -1 : activeIndex;
+
+            if (window.zyoCurrentAudioLyricsActiveIndex !== activeIndex) {
+                window.zyoCurrentAudioLyricsActiveIndex = activeIndex;
+                const activeDomIndex = activeLineIndex + 2;
+                const activePos = activeLineIndex < 0 || isAfter ? 0 : 1;
+                const rowStep = 34; // 28px row + 6px gap
+                const targetTop = Math.max(0, (activeDomIndex * rowStep) - (activePos * rowStep));
+
+                window.zyoActiveLineWordSpans = [];
+                window.zyoActiveLineWordWeights = [];
+
+                list.querySelectorAll('.lyrics_line').forEach((el) => {
+                    const idx = Number(el.dataset.lyricsIndex);
+                    const isActive = idx === activeLineIndex;
+                    el.classList.toggle('is-active', isActive);
+
+                    if (!isActive) {
+                        el.querySelectorAll('.lyric-word').forEach((w) => {
+                            w.classList.remove('is-lit', 'is-current');
+                        });
+                    } else {
+                        const spans = Array.from(el.querySelectorAll('.lyric-word'));
+                        const totalWeight = spans.reduce((acc, s) => acc + Math.max(2, s.textContent.length), 0) || 1;
+                        let acc = 0;
+                        window.zyoActiveLineWordSpans = spans;
+                        window.zyoActiveLineWordWeights = spans.map((s) => {
+                            const w = Math.max(2, s.textContent.length) / totalWeight;
+                            const range = { start: acc, end: acc + w };
+                            acc += w;
+                            return range;
+                        });
+                    }
+                });
+
+                list.style.transform = `translateY(-${targetTop}px)`;
+            }
+
+            if (activeIndex >= 0 && activeIndex < lines.length) {
+                zyoUpdateWordProgress(currentTime, activeIndex);
+            }
+        }
+
+        function zyoSetCurrentAudioLyrics(track) {
+            const audio = document.getElementById('audio');
+            const reqToken = ++zyoLyricsRequestToken;
+            const synced = track?.lyrics?.synced || '';
+            window.zyoCurrentAudioLyrics = zyoParseLrcText(synced);
+            window.zyoCurrentAudioLyricsActiveIndex = null;
+            zyoRenderAudioLyricsDisplay();
+            zyoUpdateAudioLyricsDisplay(0);
+
+            if (track?.lyrics?.track && !synced) {
+                fetch(`./${track.lyrics.track}?t=${Date.now()}`, { cache: 'no-store' })
+                    .then((r) => (r.ok ? r.text() : ''))
+                    .then((text) => {
+                        if (!text || reqToken !== zyoLyricsRequestToken) return;
+                        track.lyrics.synced = text;
+                        window.zyoCurrentAudioLyrics = zyoParseLrcText(text);
+                        window.zyoCurrentAudioLyricsActiveIndex = null;
+                        zyoRenderAudioLyricsDisplay();
+                        zyoUpdateAudioLyricsDisplay(audio?.currentTime || 0);
+                    })
+                    .catch((err) => console.error('Lyrics fetch error:', err));
+            }
+        }
+
+        // Audio Deck + Enter Gate
+        let audioInitialized = false;
+        function hideOverlay() {
+            const gate = document.getElementById('enterGate');
+            const stack = document.getElementById('profileStack');
+            const bgVid = document.getElementById('bgVideo');
+            if (gate) gate.classList.add('is-hidden');
+            if (stack) stack.classList.add('is-revealed');
+            if (bgVid) bgVid.play().catch(() => {});
+            window.dispatchEvent(new CustomEvent('profile:entered'));
+
+            if (audioInitialized) return;
+            audioInitialized = true;
+
+            const audio = document.getElementById('audio');
+            const playlist = [
+                {
+                    src: './assets/audio/335368cbd866b945f8cad6d107457247.mp3',
+                    title: 'Anh Đã Quen Với Cô Đơn',
+                    totalDuration: '3:55',
+                    audioImage: './assets/images/ab67616d0000b2732922307c16bb852a0849bea0.jpg',
+                    lyrics: { track: 'assets/lyrics/4c5fe6fd65b0ce4150b199a49eb7742e.lrc', synced: '' },
+                },
+                {
+                    src: './assets/audio/YTDown_YouTube_06-Chi-Mot-Dem-Nua-Thoi-RPT-MCK-ft-tlinh_Media_5WkwBKu1le0_009_128k.mp3',
+                    title: 'Chỉ Một Đêm Nữa Thôi',
+                    totalDuration: '0:00',
+                    audioImage: './assets/images/artworks-vQtYeZ3ZpfBu2syr-hF5sQg-t500x500.jpg',
+                    lyrics: { track: 'assets/lyrics/2b73a5c68514da0aa51669f56b7a9ee7.lrc', synced: '' },
+                },
+                {
+                    src: './assets/audio/YTDown_YouTube_Cho-Anh-Mot-Chut-Hy-Vong-Haukong-ft-Flym_Media_Ldd-f7u1nhU_009_128k.mp3',
+                    title: 'Cho Anh Một Chút Hy Vọng',
+                    totalDuration: '0:00',
+                    audioImage: './assets/images/sddefault.jpg',
+                    lyrics: { track: 'assets/lyrics/526f5ab9cacf03596ca1c8903d1361cb.lrc', synced: '' },
+                },
+            ];
+
+            let currentIdx = 0;
+            const backwardBtn = document.getElementById('backward');
+            const forwardBtn = document.getElementById('forward');
+            const playPauseBtn = document.getElementById('playPause');
+            const slideTrack = document.getElementById('slideTrack');
+            const currentTimeEl = document.getElementById('currentTime');
+            const totalTimeEl = document.getElementById('totalTime');
+            const musicNameEl = document.getElementById('musicName');
+            const avatarBox = document.getElementById('audio_avatar_container');
+            const volumeRange = document.getElementById('volumeRange');
+            const volumeBtn = document.getElementById('volumeIcon');
+            const volumeGlyph = document.getElementById('volumeGlyph');
+
+            function fmt(sec) {
+                const s = Number.isFinite(sec) && sec > 0 ? sec : 0;
+                const m = Math.floor(s / 60);
+                const r = Math.floor(s % 60);
+                return `${m}:${r < 10 ? '0' : ''}${r}`;
+            }
+
+            function paintSlider(el, pct) {
+                const p = Math.max(0, Math.min(100, Number(pct) || 0));
+                el.value = String(p);
+                el.style.background = `linear-gradient(90deg, #fff 0%, #fff ${p}%, rgba(255,255,255,0.18) ${p}%, rgba(255,255,255,0.18) 100%)`;
+            }
+
+            let isSeeking = false;
+
+            function syncUI() {
+                const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+                const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+                if (!isSeeking) {
+                    paintSlider(slideTrack, dur ? (cur / dur) * 100 : 0);
+                    currentTimeEl.textContent = fmt(cur);
+                }
+                if (dur) totalTimeEl.textContent = fmt(dur);
+                zyoUpdateAudioLyricsDisplay(cur);
+            }
+
+            function updateNavButtons() {
+                backwardBtn.disabled = false;
+                forwardBtn.disabled = false;
+            }
+
+            function playTrack(idx) {
+                if (idx < 0 || idx >= playlist.length) return;
+                currentIdx = idx;
+                const t = playlist[idx];
+                audio.src = new URL(t.src, window.location.href).href;
+                audio.load();
+                musicNameEl.textContent = t.title;
+                totalTimeEl.textContent = t.totalDuration;
+                avatarBox.innerHTML = `<img src="${t.audioImage}" alt="Cover" class="audio_image">`;
+                zyoSetCurrentAudioLyrics(t);
+                updateNavButtons();
+                audio.play().catch(() => {});
+            }
+
+            // Subtle bass-reactive card glow
+            if (window.AudioContext || window.webkitAudioContext) {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const analyser = ctx.createAnalyser();
+                    analyser.fftSize = 512;
+                    analyser.smoothingTimeConstant = 0.8;
+                    const src = ctx.createMediaElementSource(audio);
+                    src.connect(analyser);
+                    analyser.connect(ctx.destination);
+                    const freq = new Uint8Array(analyser.frequencyBinCount);
+                    const cards = document.querySelectorAll('[data-audio-reactive]');
+                    function pulse() {
+                        requestAnimationFrame(pulse);
+                        analyser.getByteFrequencyData(freq);
+                        let sum = 0;
+                        for (let i = 0; i < 32; i++) sum += freq[i];
+                        const bass = sum / (32 * 255);
+                        const glow = Math.round(bass * 36);
+                        cards.forEach((c) => {
+                            c.style.boxShadow = `0 18px 48px rgba(0,0,0,0.45), 0 0 ${glow}px rgba(255,255,255,${(bass * 0.13).toFixed(3)})`;
+                        });
+                    }
+                    audio.addEventListener('play', () => ctx.resume().then(pulse), { once: true });
+                } catch (e) {}
+            }
+
+            function togglePlayPause(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (audio.paused || audio.ended) {
+                    audio.play().catch(() => {});
+                } else {
+                    audio.pause();
+                }
+            }
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            backwardBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playTrack((currentIdx - 1 + playlist.length) % playlist.length);
+            });
+            forwardBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playTrack((currentIdx + 1) % playlist.length);
+            });
+
+            function seekToSlider() {
+                const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+                const pct = Number(slideTrack.value) || 0;
+                paintSlider(slideTrack, pct);
+                if (dur > 0) {
+                    const targetTime = (pct / 100) * dur;
+                    currentTimeEl.textContent = fmt(targetTime);
+                    audio.currentTime = targetTime;
+                    zyoUpdateAudioLyricsDisplay(targetTime);
+                }
+            }
+
+            slideTrack.addEventListener('pointerdown', (e) => { e.stopPropagation(); isSeeking = true; });
+            slideTrack.addEventListener('input', (e) => { e.stopPropagation(); seekToSlider(); });
+            slideTrack.addEventListener('change', (e) => { e.stopPropagation(); seekToSlider(); isSeeking = false; });
+            window.addEventListener('pointerup', () => { isSeeking = false; });
+
+            let lastVol = 100;
+            function applyVolume(v) {
+                const val = Math.max(0, Math.min(100, Number(v) || 0));
+                audio.volume = val / 100;
+                paintSlider(volumeRange, val);
+                volumeGlyph.className = val === 0 ? 'fa-solid fa-volume-xmark' : val < 50 ? 'fa-solid fa-volume-low' : 'fa-solid fa-volume-high';
+            }
+            volumeRange.addEventListener('input', () => applyVolume(volumeRange.value));
+            volumeBtn.addEventListener('click', () => {
+                if (Number(volumeRange.value) > 0) {
+                    lastVol = Number(volumeRange.value);
+                    applyVolume(0);
+                } else {
+                    applyVolume(lastVol || 100);
+                }
+            });
+            applyVolume(100);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    playPauseBtn.click();
+                } else if (e.code === 'ArrowLeft') {
+                    audio.currentTime = Math.max(0, audio.currentTime - 5);
+                    syncUI();
+                } else if (e.code === 'ArrowRight') {
+                    audio.currentTime += 5;
+                    syncUI();
+                }
+            });
+
+            let lyricRaf = null;
+            function lyricLoop() {
+                syncUI();
+                if (!audio.paused && !audio.ended) {
+                    lyricRaf = requestAnimationFrame(lyricLoop);
+                }
+            }
+            audio.addEventListener('play', () => {
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                if (lyricRaf) cancelAnimationFrame(lyricRaf);
+                lyricRaf = requestAnimationFrame(lyricLoop);
+            });
+            audio.addEventListener('pause', () => {
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                if (lyricRaf) cancelAnimationFrame(lyricRaf);
+                syncUI();
+            });
+            audio.addEventListener('ended', () => playTrack((currentIdx + 1) % playlist.length));
+            audio.addEventListener('loadedmetadata', syncUI);
+            audio.addEventListener('timeupdate', syncUI);
+
+            playTrack(0);
+        }
+    </script>
+</body>
+</html>
