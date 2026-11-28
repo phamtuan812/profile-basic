@@ -1,5 +1,9 @@
 # Profile Basic — Phạm Vũ Tuấn Anh
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-phamtuan812.github.io%2Fprofile--basic-000000?style=for-the-badge&logo=githubpages&logoColor=white)](https://phamtuan812.github.io/profile-basic/)
+
+> **Xem Demo trực tiếp tại đây:** https://phamtuan812.github.io/profile-basic/
+
 Trang web bio profile cá nhân tối giản phong cách dark glass trong suốt, hỗ trợ video nền fullscreen, hiệu ứng khói trắng WebGL theo con trỏ, trình phát nhạc kèm lời bài hát đồng bộ `.lrc` và bộ đếm lượt xem / thả tim toàn cục.
 
 ## Tính năng chính
